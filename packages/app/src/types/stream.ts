@@ -115,6 +115,8 @@ export interface ProviderSwitchItem {
   fromSessionId?: string | null;
   toSessionId?: string | null;
   context?: ProviderSwitchContextSummary;
+  /** Present when the marker closes the messages a fork copied from its source agent. */
+  fork?: { sourceAgentId: string };
 }
 
 export function createPendingProviderSwitchItem(params: {
@@ -1907,6 +1909,7 @@ function reduceTimelineProviderSwitch(
   const pendingIndex = state.findIndex(
     (existing) =>
       existing.kind === "provider_switch" &&
+      !item.fork &&
       existing.pendingClientMessageId !== undefined &&
       existing.timelineCursor === undefined &&
       existing.fromProvider === item.fromProvider &&
@@ -1942,6 +1945,7 @@ function reduceTimelineProviderSwitch(
     ...(item.fromSessionId !== undefined ? { fromSessionId: item.fromSessionId } : {}),
     ...(item.toSessionId !== undefined ? { toSessionId: item.toSessionId } : {}),
     context: item.context,
+    ...(item.fork ? { fork: { sourceAgentId: item.fork.sourceAgentId } } : {}),
   };
 
   // Defense in depth: if an unanchored optimistic user message is already at the tail,

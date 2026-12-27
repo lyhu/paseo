@@ -217,7 +217,13 @@ import {
   assertPluginTimelineKind,
 } from "./agent/agent-timeline-content.js";
 import { parsePluginClientId } from "./plugins/plugin-session-identity.js";
-import { buildAgentForkContextAttachment } from "./agent/activity-curator.js";
+import {
+  buildAgentForkContextAttachment,
+  buildForkInheritedTimeline,
+  findForkSource,
+  selectForkInheritedHistory,
+} from "./agent/activity-curator.js";
+import type { TimelineEntry } from "./agent/timeline/index.js";
 import {
   buildAgentPrompt,
   resolveAgentPrompt,
@@ -6399,6 +6405,8 @@ export class Session {
       }
       this.validatePublicAgentWorkspaceIntent(msg);
       const trimmedPrompt = initialPrompt?.trim();
+      // Read the fork's history before provisioning anything, so a stale cursor fails first.
+      const initialHistory = await this.readForkInheritedTimeline(attachments, config);
       const effectiveAgentId = agentId ?? (hasInitialCreationPrompt(msg) ? uuidv4() : undefined);
       await this.enforceInitialPromptPolicy(msg, effectiveAgentId, trimmedPrompt, requestedCwd);
       // Reject attachments before provisioning a workspace or worktree.
@@ -6474,6 +6482,7 @@ export class Session {
           env,
           provisionalTitle,
           firstAgentContext,
+          initialHistory,
         },
       );
       createdAgentId = snapshot.id;
@@ -6513,6 +6522,35 @@ export class Session {
       });
       throw error;
     }
+  }
+
+  /** The history a fork's new agent starts with; undefined when the request is not such a fork. */
+  private async readForkInheritedTimeline(
+    attachments: CreateAgentRequestMessage["attachments"],
+    config: CreateAgentRequestMessage["config"],
+  ): Promise<TimelineEntry[] | undefined> {
+    const forkSource = findForkSource(attachments);
+    if (!forkSource) return undefined;
+    const source = await this.loadAgentHistoryPayload(forkSource.agentId);
+    const timeline = await this.agentManager.fetchTimeline(forkSource.agentId, {
+      direction: "tail",
+      limit: 0,
+    });
+    const { entries } = selectForkInheritedHistory({
+      rows: timeline.rows,
+      timelineEpoch: this.wireEpoch(timeline.epoch, timeline.retirementCount),
+      boundaryCursor: forkSource.cursor,
+    });
+    const history = buildForkInheritedTimeline({
+      entries,
+      sourceAgentId: forkSource.agentId,
+      fromProvider: source.provider,
+      fromModel: source.model,
+      toProvider: config.provider,
+      toModel: config.model ?? null,
+      timestamp: new Date().toISOString(),
+    });
+    return history.length > 0 ? history : undefined;
   }
 
   private async resolveSessionCreateAgentIntent(input: {
@@ -11598,17 +11636,24 @@ export class Session {
         direction: "tail",
         limit: 0,
       });
+      const timelineEpoch = this.wireEpoch(timeline.epoch, timeline.retirementCount);
       const forkContext = buildAgentForkContextAttachment({
         rows: timeline.rows,
         cursorBoundary: msg.boundaryCursor
           ? {
-              timelineEpoch: this.wireEpoch(timeline.epoch, timeline.retirementCount),
+              timelineEpoch,
               cursor: msg.boundaryCursor,
             }
           : null,
         boundaryMessageId: msg.boundaryMessageId,
         agentTitle: agentPayload.title,
         cwd: agentPayload.cwd,
+      });
+      const inherited = selectForkInheritedHistory({
+        rows: timeline.rows,
+        timelineEpoch,
+        boundaryCursor: msg.boundaryCursor,
+        boundaryMessageId: msg.boundaryMessageId,
       });
 
       this.emit({
@@ -11620,6 +11665,8 @@ export class Session {
           itemCount: forkContext.itemCount,
           boundaryCursor: forkContext.boundaryCursor,
           boundaryMessageId: forkContext.boundaryMessageId,
+          inheritedItems: inherited.entries.map((entry) => entry.item),
+          inheritedCursor: inherited.cursor,
           error: null,
         },
       });

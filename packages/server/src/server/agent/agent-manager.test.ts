@@ -48,6 +48,7 @@ import type {
 } from "../../services/change-request-source.js";
 import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
 import { projectTimelineRows } from "./timeline-projection.js";
+import { buildForkInheritedTimeline } from "./activity-curator.js";
 import { getOpenAgentTabLabel, PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
 import {
   createAgentMessageDelivery,
@@ -806,6 +807,49 @@ test("commits timeline items through an injected asynchronous backend", async ()
     await expect(manager.getTimelineRows(agent.id)).resolves.toContainEqual(
       expect.objectContaining({ item: { type: "assistant_message", text: "stored" } }),
     );
+  } finally {
+    if (agentId) await manager.closeAgent(agentId).catch(() => undefined);
+    rmSync(workdir, { recursive: true, force: true });
+  }
+});
+
+test("a forked agent's timeline starts with the copied messages and the fork marker", async () => {
+  const workdir = mkdtempSync(join(tmpdir(), "agent-manager-initial-history-"));
+  const manager = new AgentManager({
+    clients: { codex: new TestAgentClient() },
+    timeline: new AgentTimeline(new DeferredTimelineBackend()),
+    logger,
+  });
+  const timestamp = new Date().toISOString();
+  const initialHistory = buildForkInheritedTimeline({
+    entries: [
+      { item: { type: "user_message", text: "copied prompt" }, timestamp },
+      { item: { type: "assistant_message", text: "copied reply" }, timestamp },
+    ],
+    sourceAgentId: "source-agent",
+    fromProvider: "codex",
+    fromModel: null,
+    toProvider: "codex",
+    toModel: null,
+    timestamp,
+  });
+  let agentId: string | null = null;
+  try {
+    const agent = await manager.createAgent({ provider: "codex", cwd: workdir }, undefined, {
+      workspaceId: undefined,
+      initialHistory,
+    });
+    agentId = agent.id;
+    await manager.appendTimelineItem(agent.id, { type: "assistant_message", text: "after fork" });
+    await manager.flush();
+
+    const rows = await manager.getTimelineRows(agent.id);
+    expect(rows.map((row) => row.item)).toEqual([
+      expect.objectContaining({ type: "user_message", text: "copied prompt" }),
+      expect.objectContaining({ type: "assistant_message", text: "copied reply" }),
+      expect.objectContaining({ type: "provider_switch", fork: { sourceAgentId: "source-agent" } }),
+      expect.objectContaining({ type: "assistant_message", text: "after fork" }),
+    ]);
   } finally {
     if (agentId) await manager.closeAgent(agentId).catch(() => undefined);
     rmSync(workdir, { recursive: true, force: true });

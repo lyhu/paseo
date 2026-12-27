@@ -1,4 +1,6 @@
 import { useAddHost } from "@/hosts/add-host";
+import { ForkHistoryPreview } from "@/components/fork-history-preview";
+import { useForkPreviewStreamItems } from "@/composer/draft/timeline";
 import type { CreateWorkspaceRequestOptions } from "@getpaseo/client/internal/daemon-client";
 import type { AgentSnapshotPayload, CreationSnapshot } from "@getpaseo/protocol/messages";
 import { prepareImageAttachmentsForSend } from "@/attachments/service";
@@ -1011,6 +1013,10 @@ export function NewWorkspaceScreen({
   const draftKey = buildNewWorkspaceDraftKey(draftId);
   const forkDraftSetup = usePendingWorkspaceDraftSetup(draftId);
   const draftContextScopeKey = useDraftWorkspaceAttachmentScopeKey(draftId);
+  const forkPreview = useForkPreviewStreamItems({
+    draftId,
+    provider: forkDraftSetup?.setup.provider,
+  });
   const visibleDraftContextScopeKeys = useMemo(
     () => resolveVisibleDraftContextScopeKeys({ isDraftHandoffActive, draftContextScopeKey }),
     [draftContextScopeKey, isDraftHandoffActive],
@@ -1606,6 +1612,14 @@ export function NewWorkspaceScreen({
   const importSession = useImportSession({ serverId: selectedServerId, newWorkspace: true });
 
   const isComposerFullscreen = composerEditing.isFullscreen(isTerminalLaunch);
+  const showsForkHistory = !isTerminalLaunch && !isDraftHandoffActive;
+  const forkHistoryPreview = useMemo(
+    () =>
+      showsForkHistory ? (
+        <ForkHistoryPreview serverId={selectedServerId} items={forkPreview} />
+      ) : null,
+    [forkPreview, selectedServerId, showsForkHistory],
+  );
   const composer = isTerminalLaunch ? (
     <Composer
       key="terminal"
@@ -1681,6 +1695,7 @@ export function NewWorkspaceScreen({
         title={t("newWorkspace.title")}
         formStack={formStack}
         onImportSession={importSession.open}
+        preview={forkHistoryPreview}
       >
         {composer}
       </NewWorkspaceLayout>
@@ -1786,6 +1801,7 @@ function NewWorkspaceLayout({
   title,
   formStack,
   onImportSession,
+  preview,
   children,
 }: {
   isCompact: boolean;
@@ -1794,6 +1810,8 @@ function NewWorkspaceLayout({
   title: string;
   formStack: ReactNode;
   onImportSession: () => void;
+  /** A fork's copied messages, shown under the setup fields, above the composer. */
+  preview?: ReactNode;
   children: ReactNode;
 }) {
   // In the header on compact layouts, under the composer otherwise.
@@ -1804,6 +1822,7 @@ function NewWorkspaceLayout({
     <>
       <View style={styles.compactSetupSpace} pointerEvents="none" />
       {formStack}
+      {preview}
     </>
   ) : (
     <>
@@ -1811,6 +1830,7 @@ function NewWorkspaceLayout({
         <Text style={styles.composerTitle}>{title}</Text>
       </View>
       {formStack}
+      {preview}
     </>
   );
   return (

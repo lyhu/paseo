@@ -54,12 +54,9 @@ function inFlightTurn(page: Page) {
 }
 
 /**
- * Presses a fork trigger until its menu shows.
- *
- * The in-flight turn's trigger sits below text that is still streaming in. While the chat is
- * shorter than the viewport, each new line moves the trigger down. A line that arrives between
- * the press and the release moves the trigger away from the pointer, so the press opens nothing,
- * and the next press lands on the trigger where it is now.
+ * Presses a fork trigger until its menu shows. A layout shift between the press and the release
+ * can move the trigger away from the pointer, so the press opens nothing, and the next press
+ * lands on the trigger where it is now.
  */
 async function openForkMenu(page: Page, trigger: ReturnType<Page["getByRole"]>): Promise<void> {
   const forkInNewTab = page.getByRole("menuitem", { name: "Fork in a new tab" });
@@ -89,16 +86,10 @@ export async function forkMostRecentAssistantTurnToNewTab(page: Page): Promise<v
   await page.getByRole("menuitem", { name: "Fork in a new tab" }).click();
 }
 
-export async function expectInFlightForkAvailable(page: Page): Promise<void> {
-  const trigger = inFlightTurn(page).getByRole("button", { name: "Fork chat" });
-  await expect(trigger).toHaveCount(1, { timeout: 30_000 });
-  await expect(trigger).toBeVisible();
-}
-
-export async function forkInFlightTurnToNewTab(page: Page): Promise<void> {
-  const trigger = inFlightTurn(page).getByRole("button", { name: "Fork chat" });
-  await openForkMenu(page, trigger);
-  await page.getByRole("menuitem", { name: "Fork in a new tab" }).click();
+/** The fork menu only appears once a turn completes: the in-flight footer has no fork trigger. */
+export async function expectNoInFlightFork(page: Page): Promise<void> {
+  await expect(inFlightTurn(page)).toBeVisible({ timeout: 30_000 });
+  await expect(inFlightTurn(page).getByRole("button", { name: "Fork chat" })).toHaveCount(0);
 }
 
 export async function forkMostRecentAssistantTurnToNewWorkspace(page: Page): Promise<void> {

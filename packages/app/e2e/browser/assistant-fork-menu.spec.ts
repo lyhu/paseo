@@ -2,12 +2,10 @@ import { expect, test as base } from "../support/fixtures";
 import { awaitAssistantMessage } from "../support/helpers/agent-stream";
 import {
   expectChatHistoryAttachment,
-  expectInFlightForkAvailable,
   expectLiveAssistantText,
-  forkInFlightTurnToNewTab,
+  expectNoInFlightFork,
   forkMostRecentAssistantTurnToNewTab,
   forkMostRecentAssistantTurnToNewWorkspace,
-  observeForkAttachment,
 } from "../support/helpers/assistant-fork";
 import { expectComposerVisible, submitMessage } from "../support/helpers/composer";
 import { getE2EDaemonPort } from "../support/helpers/daemon-port";
@@ -64,18 +62,13 @@ test.describe("Assistant fork menu", () => {
     await expectChatHistoryAttachment(page);
   });
 
-  test("forks a streaming assistant turn without interrupting it", async ({
+  test("offers no fork menu on an assistant turn that is still streaming", async ({
     page,
     seedForkWorkspace,
   }) => {
-    const visibleBeforeFork = "where the auto-scroll logic actually lives";
-    const visibleAfterFork = "the first useful step is to read the relevant files";
-    const sourceAgentTitle = "Assistant fork in flight";
-    const forkAttachment = observeForkAttachment(page);
-
     const session = await seedForkWorkspace({
       repoPrefix: "assistant-fork-in-flight-",
-      title: sourceAgentTitle,
+      title: "Assistant fork in flight",
       model: "thirty-minute-stream",
     });
 
@@ -83,16 +76,8 @@ test.describe("Assistant fork menu", () => {
     await expectComposerVisible(page);
     await submitMessage(page, "Walk me through the scroll anchor behavior.");
 
-    await expectInFlightForkAvailable(page);
-    await expectLiveAssistantText(page, visibleBeforeFork);
-
-    await forkInFlightTurnToNewTab(page);
-    await expectChatHistoryAttachment(page);
-    expect(await forkAttachment.waitForText()).toContain(visibleBeforeFork);
-    await expect(page.getByRole("button", { name: "Menu backdrop", exact: true })).toHaveCount(0);
-
-    await page.getByRole("button", { name: sourceAgentTitle }).click();
-    await expectLiveAssistantText(page, visibleAfterFork);
+    await expectLiveAssistantText(page, "where the auto-scroll logic actually lives");
+    await expectNoInFlightFork(page);
   });
 
   test("focuses a forked assistant turn in a new workspace draft tab", async ({

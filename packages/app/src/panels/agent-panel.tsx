@@ -1775,6 +1775,7 @@ const AgentStreamSection = memo(function AgentStreamSection({
         toast={toast}
         pendingMessageSubmissions={draftTimeline.pendingMessageSubmissions}
         turnPresentation={draftTimeline.turnPresentation}
+        readOnly={draftTimeline.readOnly}
         onOpenWorkspaceFile={onOpenWorkspaceFile}
         onOpenWorkspaceDirectory={onOpenWorkspaceDirectory}
       />

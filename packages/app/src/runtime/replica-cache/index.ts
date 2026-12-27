@@ -191,6 +191,7 @@ const StoredTimelineItemSchema = z.discriminatedUnion("kind", [
       budgetChars: z.number().int().positive(),
       omittedReasons: z.array(z.string()).optional(),
     }),
+    fork: z.strictObject({ sourceAgentId: z.string() }).optional(),
   }),
   z.strictObject({
     ...TimelineItemBaseShape,
@@ -541,6 +542,7 @@ function serializeProviderSwitchItem(
     ...(item.fromSessionId !== undefined ? { fromSessionId: item.fromSessionId } : {}),
     ...(item.toSessionId !== undefined ? { toSessionId: item.toSessionId } : {}),
     context: item.context,
+    ...(item.fork ? { fork: { sourceAgentId: item.fork.sourceAgentId } } : {}),
   };
 }
 
@@ -665,6 +667,7 @@ function deserializeProviderSwitchItem(
     ...(item.fromSessionId !== undefined ? { fromSessionId: item.fromSessionId } : {}),
     ...(item.toSessionId !== undefined ? { toSessionId: item.toSessionId } : {}),
     context: item.context,
+    ...(item.fork ? { fork: { sourceAgentId: item.fork.sourceAgentId } } : {}),
   };
 }
 

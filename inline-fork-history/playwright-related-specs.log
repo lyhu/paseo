@@ -1,0 +1,161 @@
+[metro] Skipping web setup: EXPO_NO_WEB_SETUP is enabled.
+[metro] Using src/app as the root directory for Expo Router.
+[metro] Waiting on http://localhost:51473
+[metro] Logs for your project will appear below.
+[metro] Web Bundled 1143ms packages/app/index.ts (4859 modules)
+[metro] Web Bundled 24ms packages/client/dist/daemon-client-relay-e2ee-transport.js (1 module)
+[metro] Web Bundled 8ms packages/app/src/i18n/resources/ar.ts (1 module)
+[metro] Web Bundled 7ms packages/app/src/i18n/resources/es.ts (1 module)
+[metro] Web Bundled 8ms packages/app/src/i18n/resources/fr.ts (1 module)
+[metro] Web Bundled 7ms packages/app/src/i18n/resources/ja.ts (1 module)
+[metro] Web Bundled 7ms packages/app/src/i18n/resources/ko.ts (1 module)
+[metro] Web Bundled 7ms packages/app/src/i18n/resources/pt-BR.ts (1 module)
+[metro] Web Bundled 8ms packages/app/src/i18n/resources/ru.ts (1 module)
+[metro] Web Bundled 6ms packages/app/src/i18n/resources/zh-CN.ts (1 module)
+[metro] Web Bundled 192ms packages/app/src/plugins/lucide-catalog/catalog.ts (1864 modules)
+[metro] Web Bundled 26ms packages/app/src/desktop/attachments/desktop-attachment-store.ts (1 module)
+[metro] Web Bundled 23ms packages/app/src/desktop/attachments/desktop-attachment-bridge.ts (1 module)
+[metro] Web Bundled 21ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 28ms packages/app/src/attachments/native/native-file-attachment-store.ts (1 module)
+[metro] Web Bundled 11ms packages/highlight/dist/index.js (1 module)
+[metro] Web Bundled 12ms packages/app/src/components/markdown/fence/mermaid/runtime/html.gen.ts (1 module)
+[metro] Web Bundled 12ms node_modules/katex/dist/katex.mjs (1 module)
+[metro] Web Bundled 4ms packages/app/src/components/markdown/katex-styles.web.ts (1 module)
+[metro] Web Bundled 783ms packages/app/src/agent-embed/index.tsx (3884 modules)
+[metro] Web Bundled 4ms packages/app/src/utils/thinking-tone.native-pcm.ts (1 module)
+[metro] Web Bundled 4ms node_modules/barcode-detector/dist/es/index.js (1 module)
+[metro] Web Bundled 499ms packages/app/src/components/terminal-pane.tsx (3137 modules)
+[metro] Web Bundled 525ms packages/app/src/file-pane/pane.tsx (3262 modules)
+[metro] Web Bundled 476ms packages/app/src/panels/pull-request/content.tsx (3085 modules)
+[metro] Web Bundled 522ms packages/app/src/panels/diff-panel-content.tsx (3188 modules)
+[metro] Web Bundled 501ms packages/app/src/plugins/gallery/plugins-screen.tsx (3127 modules)
+[metro] Web Bundled 490ms packages/app/src/plugins/gallery/plugin-screen.tsx (3185 modules)
+[metro] Web Bundled 630ms packages/app/src/screens/settings-screen.tsx (3720 modules)
+[e2e] Metro warmed on port 51473
+
+Running 8 tests using 1 worker
+
+[e2e] Worker 0 daemon started on port 51619, home: /var/folders/ng/rw69c2l11t1b1l54yjmvg_b40000gn/T/paseo-e2e-worker-0-1SPWQy
+[metro] Web Bundled 161ms packages/app/index.ts (1 module)
+[metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 127ms packages/app/src/screens/settings-screen.tsx (1 module)
+[metro] Web  ERROR  [AgentInput] Failed to send message: [Error: Requested mock steer transport failure] 
+[metro] Code: daemon-client-core.js
+[metro]   3535 |         });
+[metro]   3536 |         if (!payload.accepted) {
+[metro] > 3537 |             throw new Error(payload.error ?? "sendAgentMessage rejected");
+[metro]        |                   ^
+[metro]   3538 |         }
+[metro]   3539 |         return {
+[metro]   3540 |             ...(payload.disposition ? { disposition: payload.disposition } : {}),
+[metro] Call Stack
+[metro]   DaemonClientCore#sendAgentMessage (packages/client/dist/daemon-client-core.js:3537:19)
+[metro]   dispatchComposerAgentMessage (packages/app/src/composer/actions.ts:300:20)
+[metro]   sendAgentMessageRef.current (packages/app/src/composer/index.tsx:1638:9)
+[metro]   submitMessage (packages/app/src/composer/index.tsx:1605:7)
+[metro]   submitAgentInput$argument_0.submitMessage (packages/app/src/composer/index.tsx:1778:11)
+[metro]   submitAgentInput (packages/app/src/composer/submit.ts:104:7)
+[metro]   sendMessageWithContent (packages/app/src/composer/index.tsx:1757:22)
+  ✓  1 [browser] › e2e/browser/agent-message-submission.spec.ts:1258:3 › Agent message submission › restores an ambiguous Steer failure without retrying or interrupting (5.3s)
+[metro] Web Bundled 136ms packages/app/index.ts (1 module)
+[metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 108ms packages/app/src/screens/settings-screen.tsx (1 module)
+  ✓  2 [browser] › e2e/browser/agent-message-submission.spec.ts:1298:3 › Agent message submission › starts a new visual turn on an optimistic Steer prompt while keeping the runtime turn active (4.3s)
+[metro] Web Bundled 120ms packages/app/index.ts (1 module)
+[metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 119ms packages/app/src/screens/settings-screen.tsx (1 module)
+  ✓  3 [browser] › e2e/browser/agent-message-submission.spec.ts:1328:3 › Agent message submission › sends interrupt behavior on the wire when the user opts out of steering (4.2s)
+[metro] Web Bundled 124ms packages/app/index.ts (1 module)
+[metro] Web Bundled 5ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+  ✓  4 [browser] › e2e/browser/agent-message-submission.spec.ts:1360:3 › Agent message submission › queues a draft by holding Send while a tap still steers (4.0s)
+[metro] Web Bundled 145ms packages/app/index.ts (1 module)
+[metro] Web Bundled 5ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 125ms packages/app/src/screens/settings-screen.tsx (1 module)
+[metro] Web Bundled 134ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 5ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+  ✓  5 [browser] › e2e/browser/agent-message-submission.spec.ts:1408:3 › Agent message submission › replays Claude-shaped steering inside one active turn (10.4s)
+[metro] Web Bundled 119ms packages/app/index.ts (1 module)
+[metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 115ms packages/app/src/screens/settings-screen.tsx (1 module)
+[metro] Web Bundled 133ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 6ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+  ✓  6 [browser] › e2e/browser/agent-message-submission.spec.ts:1413:3 › Agent message submission › replays Codex-shaped steering inside one active turn (10.3s)
+[metro] Web Bundled 237ms packages/app/index.ts (1 module)
+[metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 133ms packages/app/index.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[metro] Web Bundled 6ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 129ms packages/app/src/panels/diff-panel-content.tsx (1 module)
+  ✓  7 [browser] › e2e/browser/plugin-composer-and-chat.spec.ts:1488:5 › assistant plugin receives streaming messages across viewports, keeps footer actions, and survives reload/reconnect/fork (15.3s)
+[metro] Web Bundled 132ms packages/app/index.ts (1 module)
+[metro] Web Bundled 5ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+  ✓  8 [browser] › e2e/browser/workspace-setup-and-status.spec.ts:546:7 › Workspace delayed status › workspace fallback keeps a permission request visible while updates are delayed (3.7s)
+[e2e] Worker 0 daemon stopped
+[e2e] Metro stopped
+
+  8 passed (1.2m)

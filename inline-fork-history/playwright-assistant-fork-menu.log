@@ -1,51 +1,60 @@
 [metro] Skipping web setup: EXPO_NO_WEB_SETUP is enabled.
 [metro] Using src/app as the root directory for Expo Router.
-[metro] Waiting on http://localhost:55383
+[metro] Waiting on http://localhost:60137
 [metro] Logs for your project will appear below.
-[metro] Web Bundled 6257ms packages/app/index.ts (4857 modules)
-[metro] Web Bundled 19ms packages/client/dist/daemon-client-relay-e2ee-transport.js (1 module)
-[metro] Web Bundled 10ms packages/app/src/i18n/resources/ar.ts (1 module)
-[metro] Web Bundled 9ms packages/app/src/i18n/resources/es.ts (1 module)
+[metro] Web Bundled 2094ms packages/app/index.ts (4860 modules)
+[metro] Web Bundled 26ms packages/client/dist/daemon-client-relay-e2ee-transport.js (1 module)
+[metro] Web Bundled 8ms packages/app/src/i18n/resources/ar.ts (1 module)
+[metro] Web Bundled 8ms packages/app/src/i18n/resources/es.ts (1 module)
 [metro] Web Bundled 8ms packages/app/src/i18n/resources/fr.ts (1 module)
-[metro] Web Bundled 7ms packages/app/src/i18n/resources/ja.ts (1 module)
+[metro] Web Bundled 8ms packages/app/src/i18n/resources/ja.ts (1 module)
 [metro] Web Bundled 8ms packages/app/src/i18n/resources/ko.ts (1 module)
 [metro] Web Bundled 8ms packages/app/src/i18n/resources/pt-BR.ts (1 module)
-[metro] Web Bundled 8ms packages/app/src/i18n/resources/ru.ts (1 module)
+[metro] Web Bundled 11ms packages/app/src/i18n/resources/ru.ts (1 module)
 [metro] Web Bundled 6ms packages/app/src/i18n/resources/zh-CN.ts (1 module)
-[metro] Web Bundled 227ms packages/app/src/plugins/lucide-catalog/catalog.ts (1864 modules)
-[metro] Web Bundled 26ms packages/app/src/desktop/attachments/desktop-attachment-store.ts (45 modules)
+[metro] Web Bundled 218ms packages/app/src/plugins/lucide-catalog/catalog.ts (1863 modules)
+[metro] Web Bundled 30ms packages/app/src/desktop/attachments/desktop-attachment-store.ts (1 module)
 [metro] Web Bundled 24ms packages/app/src/desktop/attachments/desktop-attachment-bridge.ts (1 module)
-[metro] Web Bundled 22ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
-[metro] Web Bundled 35ms packages/app/src/attachments/native/native-file-attachment-store.ts (1 module)
-[metro] Web Bundled 11ms packages/highlight/dist/index.js (1 module)
-[metro] Web Bundled 15ms packages/app/src/components/markdown/fence/mermaid/runtime/html.gen.ts (1 module)
+[metro] Web Bundled 25ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (45 modules)
+[metro] Web Bundled 30ms packages/app/src/attachments/native/native-file-attachment-store.ts (1 module)
+[metro] Web Bundled 13ms packages/highlight/dist/index.js (1 module)
+[metro] Web Bundled 12ms packages/app/src/components/markdown/fence/mermaid/runtime/html.gen.ts (1 module)
 [metro] Web Bundled 12ms node_modules/katex/dist/katex.mjs (1 module)
 [metro] Web Bundled 5ms packages/app/src/components/markdown/katex-styles.web.ts (1 module)
-[metro] Web Bundled 787ms packages/app/src/agent-embed/index.tsx (4007 modules)
-[metro] Web Bundled 7ms packages/app/src/utils/thinking-tone.native-pcm.ts (1 module)
+[metro] Web Bundled 781ms packages/app/src/agent-embed/index.tsx (3999 modules)
+[metro] Web Bundled 3ms packages/app/src/utils/thinking-tone.native-pcm.ts (1 module)
 [metro] Web Bundled 4ms node_modules/barcode-detector/dist/es/index.js (1 module)
-[metro] Web Bundled 519ms packages/app/src/components/terminal-pane.tsx (2955 modules)
-[metro] Web Bundled 541ms packages/app/src/file-pane/pane.tsx (3111 modules)
-[metro] Web Bundled 537ms packages/app/src/panels/pull-request/content.tsx (3082 modules)
-[metro] Web Bundled 570ms packages/app/src/panels/diff-panel-content.tsx (3167 modules)
-[metro] Web Bundled 514ms packages/app/src/plugins/gallery/plugins-screen.tsx (3018 modules)
-[metro] Web Bundled 494ms packages/app/src/plugins/gallery/plugin-screen.tsx (3181 modules)
-[metro] Web Bundled 650ms packages/app/src/screens/settings-screen.tsx (3767 modules)
-[e2e] Metro warmed on port 55383
+[metro] Web Bundled 522ms packages/app/src/components/terminal-pane.tsx (2944 modules)
+[metro] Web Bundled 544ms packages/app/src/file-pane/pane.tsx (3049 modules)
+[metro] Web Bundled 483ms packages/app/src/panels/pull-request/content.tsx (3183 modules)
+[metro] Web Bundled 533ms packages/app/src/panels/diff-panel-content.tsx (3157 modules)
+[metro] Web Bundled 572ms packages/app/src/plugins/gallery/plugins-screen.tsx (2951 modules)
+[metro] Web Bundled 504ms packages/app/src/plugins/gallery/plugin-screen.tsx (3180 modules)
+[metro] Web Bundled 802ms packages/app/src/screens/settings-screen.tsx (3771 modules)
+[e2e] Metro warmed on port 60137
 
-Running 8 tests using 1 worker
+Running 6 tests using 1 worker
 
-[e2e] Worker 0 daemon started on port 55632, home: /var/folders/ng/rw69c2l11t1b1l54yjmvg_b40000gn/T/paseo-e2e-worker-0-uXagKX
-[metro] Web Bundled 170ms packages/app/index.ts (1 module)
-[metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[e2e] Worker 0 daemon started on port 60345, home: /var/folders/ng/rw69c2l11t1b1l54yjmvg_b40000gn/T/paseo-e2e-worker-0-VJXVZg
+[metro] Web Bundled 175ms packages/app/index.ts (1 module)
+[metro] Web Bundled 5ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
 [metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [metro] Web  LOG  Running application "main" with appParams:
 [metro]  {"hydrate": undefined, "rootTag": "#root"} 
 [metro] Development-level warnings: ON.
 [metro] Performance optimizations: OFF.
 [metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
-  ✓  1 [browser] › e2e/browser/assistant-fork-menu.spec.ts:44:3 › Assistant fork menu › forks a failed assistant turn that has no provider message id (4.1s)
+  ✓  1 [browser] › e2e/browser/assistant-fork-menu.spec.ts:44:3 › Assistant fork menu › forks a failed assistant turn that has no provider message id (3.8s)
 [metro] Web Bundled 134ms packages/app/index.ts (1 module)
+[metro] Web Bundled 5ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[metro] Web  LOG  Running application "main" with appParams:
+[metro]  {"hydrate": undefined, "rootTag": "#root"} 
+[metro] Development-level warnings: ON.
+[metro] Performance optimizations: OFF.
+[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+  ✓  2 [browser] › e2e/browser/assistant-fork-menu.spec.ts:65:3 › Assistant fork menu › offers no fork menu on an assistant turn that is still streaming (5.9s)
+[metro] Web Bundled 153ms packages/app/index.ts (1 module)
 [metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
 [metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [metro] Web  LOG  Running application "main" with appParams:
@@ -53,8 +62,8 @@ Running 8 tests using 1 worker
 [metro] Development-level warnings: ON.
 [metro] Performance optimizations: OFF.
 [metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
-  ✓  2 [browser] › e2e/browser/assistant-fork-menu.spec.ts:65:3 › Assistant fork menu › offers no fork menu on an assistant turn that is still streaming (5.6s)
-[metro] Web Bundled 157ms packages/app/index.ts (1 module)
+  ✓  3 [browser] › e2e/browser/assistant-fork-menu.spec.ts:83:3 › Assistant fork menu › focuses a forked assistant turn in a new workspace draft tab (3.6s)
+[metro] Web Bundled 154ms packages/app/index.ts (1 module)
 [metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
 [metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [metro] Web  LOG  Running application "main" with appParams:
@@ -62,8 +71,8 @@ Running 8 tests using 1 worker
 [metro] Development-level warnings: ON.
 [metro] Performance optimizations: OFF.
 [metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
-  ✓  3 [browser] › e2e/browser/assistant-fork-menu.spec.ts:83:3 › Assistant fork menu › focuses a forked assistant turn in a new workspace draft tab (3.4s)
-[metro] Web Bundled 125ms packages/app/index.ts (1 module)
+  ✓  4 [browser] › e2e/browser/assistant-fork-menu.spec.ts:122:3 › Assistant fork menu › keeps the inherited history after submitting an existing-workspace draft tab (3.5s)
+[metro] Web Bundled 128ms packages/app/index.ts (1 module)
 [metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
 [metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [metro] Web  LOG  Running application "main" with appParams:
@@ -71,25 +80,16 @@ Running 8 tests using 1 worker
 [metro] Development-level warnings: ON.
 [metro] Performance optimizations: OFF.
 [metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
-  ✓  4 [browser] › e2e/browser/assistant-fork-menu.spec.ts:122:3 › Assistant fork menu › keeps the inherited history after submitting an existing-workspace draft tab (3.4s)
-[metro] Web Bundled 116ms packages/app/index.ts (1 module)
-[metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
+[metro] Web Bundled 170ms packages/app/index.ts (1 module)
+[metro] Web Bundled 7ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
 [metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [metro] Web  LOG  Running application "main" with appParams:
 [metro]  {"hydrate": undefined, "rootTag": "#root"} 
 [metro] Development-level warnings: ON.
 [metro] Performance optimizations: OFF.
 [metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
-[metro] Web Bundled 187ms packages/app/index.ts (1 module)
-[metro] Web Bundled 11ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
-[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[metro] Web  LOG  Running application "main" with appParams:
-[metro]  {"hydrate": undefined, "rootTag": "#root"} 
-[metro] Development-level warnings: ON.
-[metro] Performance optimizations: OFF.
-[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
-  ✓  5 [browser] › e2e/browser/assistant-fork-menu.spec.ts:150:3 › Assistant fork menu › forks an assistant turn into New Workspace and keeps the inherited history across host changes (6.7s)
-[metro] Web Bundled 130ms packages/app/index.ts (1 module)
+  ✓  5 [browser] › e2e/browser/assistant-fork-menu.spec.ts:150:3 › Assistant fork menu › forks an assistant turn into New Workspace and keeps the inherited history across host changes (6.4s)
+[metro] Web Bundled 131ms packages/app/index.ts (1 module)
 [metro] Web Bundled 5ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
 [metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [metro] Web  LOG  Running application "main" with appParams:
@@ -99,34 +99,6 @@ Running 8 tests using 1 worker
 [metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
   ✓  6 [browser] › e2e/browser/assistant-fork-menu.spec.ts:202:3 › Assistant fork menu › keeps the inherited history after the new agent receives its user message (3.6s)
 [e2e] Worker 0 daemon stopped
-[e2e] Worker 1 daemon started on port 56033, home: /var/folders/ng/rw69c2l11t1b1l54yjmvg_b40000gn/T/paseo-e2e-worker-1-d9m35X
-[metro] Web Bundled 138ms packages/app/index.ts (1 module)
-[metro] Web Bundled 4ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
-[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[metro] Web  LOG  Running application "main" with appParams:
-[metro]  {"hydrate": undefined, "rootTag": "#root"} 
-[metro] Development-level warnings: ON.
-[metro] Performance optimizations: OFF.
-[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
-[metro] Web Bundled 174ms packages/app/index.ts (1 module)
-[metro] Web Bundled 6ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
-[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[metro] Web  LOG  Running application "main" with appParams:
-[metro]  {"hydrate": undefined, "rootTag": "#root"} 
-[metro] Development-level warnings: ON.
-[metro] Performance optimizations: OFF.
-[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
-  ✓  7 [browser] › e2e/browser/zz-qa-capture.spec.ts:14:5 › QA capture: inline fork history (16.3s)
-[metro] Web Bundled 157ms packages/app/index.ts (1 module)
-[metro] Web Bundled 6ms packages/app/src/attachments/web/indexeddb-attachment-store.ts (1 module)
-[metro] Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[metro] Web  LOG  Running application "main" with appParams:
-[metro]  {"hydrate": undefined, "rootTag": "#root"} 
-[metro] Development-level warnings: ON.
-[metro] Performance optimizations: OFF.
-[metro] Web  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
-  ✓  8 [browser] › e2e/browser/zz-qa-capture.spec.ts:101:5 › QA capture: no fork menu while a turn is streaming (5.8s)
-[e2e] Worker 1 daemon stopped
 [e2e] Metro stopped
 
-  8 passed (1.3m)
+  6 passed (46.1s)
